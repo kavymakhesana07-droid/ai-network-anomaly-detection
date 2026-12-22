@@ -30,6 +30,11 @@ updates:
           - "kafka*"
           - "aiokafka"
           - "confluent-kafka"
+      # api/sdk/exporter pin each other to the exact same version; they must be
+      # bumped together or the requirements profiles stop resolving.
+      otel:
+        patterns:
+          - "opentelemetry-*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -50,3 +55,11 @@ updates:
     labels:
       - "dependencies"
       - "docker"
+    ignore:
+      # Base image stays on Python 3.11: pinned binary deps (aiokafka,
+      # confluent-kafka, torch, ...) have no wheels for newer interpreters and
+      # source builds fail inside the slim image.
+      - dependency-name: "python"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-major"

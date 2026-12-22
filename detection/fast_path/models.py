@@ -5,9 +5,10 @@ No external ML dependencies (scikit-learn, onnxruntime) so unit tests run fast.
 
 from __future__ import annotations
 
+import json
 import math
-from pathlib import Path
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass(slots=True)
@@ -233,6 +234,10 @@ class FlowFeatures:
         ]
 
 
+# Number of features produced by FlowFeatures.to_vector().
+NUM_FEATURES = len(FlowFeatures.feature_names())
+
+
 @dataclass(slots=True)
 class DetectionResult:
     """Result of fast path detection."""
@@ -303,9 +308,6 @@ def _path_length(vector: list[float], tree: dict[str, object], depth: int) -> fl
 
 def load_normalization_params(model_path: str) -> tuple[list[float], list[float]] | None:
     """Load mean/std normalization parameters from model directory."""
-    import json
-    from pathlib import Path
-
     params_file = Path(model_path) / "normalization.json"
     if not params_file.exists():
         return None

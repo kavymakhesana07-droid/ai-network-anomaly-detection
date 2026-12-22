@@ -3,18 +3,16 @@
 from __future__ import annotations
 
 from detection.fast_path.models import (
+    NUM_FEATURES,
     DetectionResult,
     FastPathConfig,
     FlowFeatures,
-    FastPathConfig,
-    FlowFeatures,
+    _path_length,
     isolation_forest_score,
     load_normalization_params,
     load_onnx_session,
     normalize_features,
     run_onnx_inference,
-    _path_length,
-    NUM_FEATURES,
 )
 
 
@@ -296,21 +294,16 @@ class TestPathLength:
             "right": {"leaf": True, "size": 1},
         }
         result = _path_length([0.3], tree, 0)
-        assert result == 0.5  # depth 0 + size 1 * 0.5
+        assert result == 1.5  # depth 1 + size 1 * 0.5
 
         result = _path_length([0.7], tree, 0)
-        assert result == 0.5  # depth 0 + size 1 * 0.5
+        assert result == 1.5  # depth 1 + size 1 * 0.5
 
 
 class TestLoadNormalizationParams:
     def test_load_existing(self, tmp_path):
-        import json
-
-        params_file = Path("normalization.json")
-        # We can't easily test file reading without mocking,
-        # but we can test the function signature and basic behavior
-        # by checking it handles missing files gracefully
-        result = load_normalization_params("/nonexistent/path")
+        # load_normalization_params returns None when the params file is missing
+        result = load_normalization_params(str(tmp_path / "missing-model"))
         assert result is None
 
     def test_load_onnx_session_nonexistent(self):

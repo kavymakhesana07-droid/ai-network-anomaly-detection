@@ -38,7 +38,7 @@ dvclive==2.11.0
 
 # Feature Engineering
 feature-engine==1.6.1
-category-encoders==2.6.3
+category-encoders==2.13.0
 
 # Data Validation
 great-expectations==0.18.15

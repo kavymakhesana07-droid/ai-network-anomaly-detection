@@ -16,4 +16,4 @@ onnx==1.16.1
 onnxruntime==1.19.2
 
 # Packaging
-python-multipart==0.0.9
+python-multipart==0.0.37

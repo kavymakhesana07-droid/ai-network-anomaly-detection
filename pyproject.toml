@@ -62,7 +62,7 @@ ml = [
 ]
 features = [
     "networkx>=3.3",
-    "tsfresh>=0.20.1",
+    "tsfresh>=0.22.0",
     "river>=0.21.0",
 ]
 detect_fast = [
